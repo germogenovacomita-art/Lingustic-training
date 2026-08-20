@@ -1,0 +1,340 @@
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 40px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header .brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.header .brand span {
+  color: var(--brass-bright);
+}
+
+.header .subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Deck list ──────────────────────────────────────────────────── */
+.deck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deck-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.deck-card:hover {
+  border-color: var(--brass);
+  transform: translateY(-1px);
+}
+
+.deck-card .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.deck-card .meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.deck-card .pair {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brass-bright);
+  border: 1px solid var(--brass);
+  border-radius: 3px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+/* ── Study screen ───────────────────────────────────────────────── */
+.study-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.study-meta .back-btn {
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 0;
+}
+.study-meta .back-btn:hover { color: var(--text); }
+
+.card-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 32px;
+  perspective: 1200px;
+}
+
+.tag-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+}
+
+.tag-card .flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.3, 0.1, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.tag-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.tag-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* corner rivets, like an equipment plate */
+.tag-face::before,
+.tag-face::after,
+.tag-face .rivet-tl,
+.tag-face .rivet-tr {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.4);
+}
+.tag-face::before { top: 12px; left: 12px; }
+.tag-face::after { top: 12px; right: 12px; }
+.tag-face .rivet-tl { bottom: 12px; left: 12px; }
+.tag-face .rivet-tr { bottom: 12px; right: 12px; }
+
+.tag-face.back {
+  transform: rotateY(180deg);
+}
+
+.tag-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.tag-term {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(22px, 6vw, 30px);
+  text-align: center;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.tag-translation {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 6vw, 28px);
+  text-align: center;
+  color: var(--brass-bright);
+  margin-bottom: 14px;
+}
+
+.tag-example {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.tag-hint {
+  position: absolute;
+  bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.7;
+  letter-spacing: 0.08em;
+}
+
+/* dial gauge in corner */
+.gauge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+}
+
+/* ── Quality buttons ────────────────────────────────────────────── */
+.quality-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.quality-btn {
+  border-radius: 6px;
+  padding: 12px 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.quality-btn:active { transform: scale(0.96); }
+
+.quality-btn.q0 { border-color: var(--rust); color: var(--rust-bright); }
+.quality-btn.q0:hover { background: rgba(193, 80, 46, 0.12); }
+
+.quality-btn.q3 { border-color: var(--brass); color: var(--brass-bright); }
+.quality-btn.q3:hover { background: rgba(201, 138, 44, 0.12); }
+
+.quality-btn.q4 { border-color: var(--teal); color: var(--teal-bright); }
+.quality-btn.q4:hover { background: rgba(62, 124, 130, 0.12); }
+
+.quality-btn.q5 { border-color: var(--teal-bright); color: var(--teal-bright); }
+.quality-btn.q5:hover { background: rgba(87, 163, 171, 0.16); }
+
+.quality-btn .sub {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+/* ── Empty / done states ───────────────────────────────────────── */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  color: var(--text-muted);
+  padding: 40px 20px;
+}
+
+.empty-state .icon-dial {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+}
+
+.empty-state .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.primary-btn {
+  background: var(--brass);
+  color: #1b1e20;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px 22px;
+  border-radius: 6px;
+  margin-top: 8px;
+  transition: background 0.15s ease;
+}
+.primary-btn:hover { background: var(--brass-bright); }
+
+/* ── Stats strip ────────────────────────────────────────────────── */
+.stats-strip {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.stat-chip {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.stat-chip .value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--brass-bright);
+}
+
+.stat-chip .label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+@media (max-width: 400px) {
+  .quality-row { grid-template-columns: repeat(2, 1fr); }
+}
